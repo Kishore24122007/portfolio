@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kishore P — Security &amp; Blockchain Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+:root{
+  --bg:#1B2027;
+  --surface:#1E242C;
+  --surface-2:#20262E;
+  --line: rgba(255,255,255,0.05);
+  --cyan:#8FA6FF;
+  --cyan-dim: rgba(143,166,255,0.35);
+  --amber:#F5A524;
+  --text:#CBD3DC;
+  --muted:#7E8894;
+  --danger:#F5716B;
+  --r-lg: 28px;
+  --r-md: 20px;
+  --r-sm: 12px;
+  --shadow-d: rgba(0,0,0,0.55);
+  --shadow-l: rgba(255,255,255,0.045);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  overflow-x:hidden;
+  cursor:default;
+}
+::selection{background:var(--cyan); color:#10131A;}
+.mono{font-family:'JetBrains Mono',monospace;}
+.display{font-family:'Space Grotesk',sans-serif;}
+
+/* soft ambient glow, no grid */
+.bg-grid{
+  position:fixed; inset:0; z-index:0;
+  background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(143,166,255,0.06), transparent 70%);
+  pointer-events:none;
+}
+
+/* nav */
+nav{
+  position:fixed; top:0; left:0; right:0; z-index:50;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:22px 5vw;
+  backdrop-filter: blur(10px);
+  background: linear-gradient(180deg, rgba(27,32,39,0.85), rgba(27,32,39,0));
+}
+.logo{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1.1rem; letter-spacing:0.02em; display:flex; align-items:center; gap:10px;}
+.logo .dot{
+  width:10px;height:10px;border-radius:50%;background:var(--surface);
+  box-shadow: inset 2px 2px 4px var(--shadow-d), inset -2px -2px 4px var(--shadow-l), 0 0 8px var(--cyan-dim);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
+.navlinks{display:flex; gap:36px; font-size:0.82rem;}
+.navlinks a{color:var(--muted); text-decoration:none; font-family:'JetBrains Mono',monospace; letter-spacing:0.03em; transition:color .25s;}
+.navlinks a:hover{color:var(--cyan);}
+
+/* hero */
+.hero{
+  min-height:100vh; display:flex; flex-direction:column; justify-content:center;
+  padding:0 6vw; position:relative; z-index:2;
+  perspective:1200px;
+}
+.eyebrow{
+  font-family:'JetBrains Mono',monospace; color:var(--cyan); font-size:0.8rem;
+  letter-spacing:0.12em; margin-bottom:18px; display:flex; align-items:center; gap:10px;
+}
+.eyebrow::before{content:'●'; color:var(--amber); font-size:0.6rem;}
+.hero h1{
+  font-family:'Space Grotesk',sans-serif; font-weight:700;
+  font-size:clamp(2.6rem, 7vw, 5.6rem); line-height:1.02; letter-spacing:-0.02em;
+  max-width:14ch;
+}
+.hero h1 .accent{color:var(--cyan);}
+.hero p.sub{
+  margin-top:26px; max-width:640px; color:var(--muted); font-size:1.08rem; line-height:1.65;
+}
+.hero-meta{
+  display:flex; gap:24px; margin-top:52px; flex-wrap:wrap;
+}
+.hero-meta div{
+  font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--muted);
+  background:var(--surface); border-radius:var(--r-md); padding:20px 26px;
+  box-shadow: 7px 7px 14px var(--shadow-d), -7px -7px 14px var(--shadow-l);
+}
+.hero-meta strong{display:block; color:var(--text); font-size:1rem; font-family:'Space Grotesk',sans-serif; margin-bottom:4px; word-break:break-word;}
+.scroll-cue{
+  position:absolute; bottom:44px; left:6vw; font-family:'JetBrains Mono',monospace;
+  font-size:0.72rem; color:var(--muted); display:flex; align-items:center; gap:10px;
+}
+.scroll-cue .bar{width:1px; height:36px; background:linear-gradient(var(--cyan), transparent); animation:scrolldown 1.6s infinite;}
+@keyframes scrolldown{0%{opacity:0; transform:translateY(-6px);}50%{opacity:1;}100%{opacity:0; transform:translateY(10px);}}
+
+/* section shared */
+section{position:relative; z-index:2; padding:140px 6vw;}
+.section-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:64px; flex-wrap:wrap; gap:20px;}
+.section-head .tag{font-family:'JetBrains Mono',monospace; color:var(--cyan); font-size:0.78rem; letter-spacing:0.12em; margin-bottom:10px; display:block;}
+.section-head h2{font-family:'Space Grotesk',sans-serif; font-size:clamp(1.8rem,3.4vw,2.6rem); font-weight:600; letter-spacing:-0.01em;}
+.section-head .note{color:var(--muted); font-size:0.9rem; max-width:320px; font-family:'JetBrains Mono',monospace;}
+
+/* projects - 3D tilt cards */
+.projects{display:flex; flex-direction:column; gap:28px;}
+.pcard{
+  background: var(--surface);
+  border:none;
+  border-radius: var(--r-lg);
+  padding:44px;
+  transform-style:preserve-3d;
+  position:relative;
+  overflow:hidden;
+  box-shadow: 12px 12px 24px var(--shadow-d), -12px -12px 24px var(--shadow-l);
+  transition: box-shadow .3s;
+}
+.pcard::before{
+  content:''; position:absolute; inset:0;
+  background: radial-gradient(600px circle at var(--mx,50%) var(--my,50%), rgba(143,166,255,0.07), transparent 40%);
+  opacity:0; transition:opacity .3s; pointer-events:none;
+}
+.pcard:hover::before{opacity:1;}
+.pcard:hover{box-shadow: 16px 16px 30px var(--shadow-d), -16px -16px 30px var(--shadow-l);}
+.pcard-top{display:flex; justify-content:space-between; align-items:flex-start; gap:24px; margin-bottom:22px;}
+.pcard h3{font-family:'Space Grotesk',sans-serif; font-size:1.5rem; font-weight:600;}
+.pcard .idx{font-family:'JetBrains Mono',monospace; color:var(--muted); font-size:0.85rem;}
+.pcard p{color:var(--muted); line-height:1.7; max-width:70ch; margin-bottom:22px;}
+.stack{display:flex; flex-wrap:wrap; gap:9px;}
+.chip{
+  font-family:'JetBrains Mono',monospace; font-size:0.74rem; color:var(--cyan);
+  border:none; padding:8px 14px; border-radius:100px;
+  background:var(--surface);
+  box-shadow: inset 3px 3px 6px var(--shadow-d), inset -3px -3px 6px var(--shadow-l);
+}
+
+/* skills - M3 expressive tiles */
+.skills-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px;}
+.skill-tile{
+  background:var(--surface); border-radius:var(--r-md); padding:30px;
+  border:none;
+  box-shadow: 10px 10px 20px var(--shadow-d), -10px -10px 20px var(--shadow-l);
+  transform-style:preserve-3d;
+  transition: box-shadow .3s;
+}
+.skill-tile:hover{box-shadow: 14px 14px 26px var(--shadow-d), -14px -14px 26px var(--shadow-l);}
+.skill-tile h4{font-family:'Space Grotesk',sans-serif; font-size:1.05rem; margin-bottom:14px; color:var(--cyan);}
+.skill-tile ul{list-style:none;}
+.skill-tile li{
+  font-family:'JetBrains Mono',monospace; font-size:0.86rem; color:var(--text);
+  padding:9px 0; display:flex; justify-content:space-between;
+}
+.skill-tile li::after{content:'✓'; color:var(--muted); font-size:0.75rem;}
+
+/* achievement banner */
+.achieve{
+  border-radius:var(--r-lg);
+  background:var(--surface);
+  border:none;
+  box-shadow: 12px 12px 24px var(--shadow-d), -12px -12px 24px var(--shadow-l);
+  padding:48px; display:flex; align-items:center; gap:30px; flex-wrap:wrap;
+}
+.achieve .badge{
+  font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:2.4rem; color:var(--amber);
+  min-width:100px; text-align:center; padding:18px 0; border-radius:var(--r-md);
+  background:var(--surface);
+  box-shadow: inset 5px 5px 10px var(--shadow-d), inset -5px -5px 10px var(--shadow-l);
+}
+.achieve p{color:var(--text); font-size:1.05rem; max-width:60ch;}
+.achieve span{color:var(--muted); font-family:'JetBrains Mono',monospace; font-size:0.8rem; display:block; margin-top:6px;}
+
+/* education / certs timeline */
+.cert-row{
+  display:flex; justify-content:space-between; padding:22px 26px; flex-wrap:wrap; gap:8px;
+  background:var(--surface); border-radius:var(--r-sm); margin-bottom:14px;
+  box-shadow: 6px 6px 14px var(--shadow-d), -6px -6px 14px var(--shadow-l);
+}
+.cert-row:last-child{margin-bottom:0;}
+.cert-row h4{font-family:'Space Grotesk',sans-serif; font-weight:500; font-size:1.05rem;}
+.cert-row .when{font-family:'JetBrains Mono',monospace; color:var(--muted); font-size:0.82rem;}
+
+/* contact */
+.contact-wrap{text-align:center; padding-bottom:100px;}
+.contact-wrap h2{font-family:'Space Grotesk',sans-serif; font-size:clamp(2rem,5vw,3.6rem); margin-bottom:24px; max-width:16ch; margin-inline:auto;}
+.contact-wrap p{color:var(--muted); margin-bottom:44px;}
+.cta-row{display:flex; gap:18px; justify-content:center; flex-wrap:wrap;}
+.btn{
+  font-family:'JetBrains Mono',monospace; font-size:0.85rem; padding:16px 32px; border-radius:100px;
+  text-decoration:none; letter-spacing:0.03em; transition: transform .25s, box-shadow .25s;
+  display:inline-block;
+}
+.btn-primary{
+  background:var(--surface); color:var(--cyan); font-weight:600;
+  box-shadow: 8px 8px 16px var(--shadow-d), -8px -8px 16px var(--shadow-l);
+}
+.btn-primary:hover{transform:translateY(-3px); box-shadow: 10px 10px 20px var(--shadow-d), -10px -10px 20px var(--shadow-l);}
+.btn-primary:active{box-shadow: inset 5px 5px 10px var(--shadow-d), inset -5px -5px 10px var(--shadow-l); transform:translateY(0);}
+.btn-ghost{
+  border:none; color:var(--text); background:var(--surface);
+  box-shadow: 8px 8px 16px var(--shadow-d), -8px -8px 16px var(--shadow-l);
+}
+.btn-ghost:hover{color:var(--cyan); transform:translateY(-3px); box-shadow: 10px 10px 20px var(--shadow-d), -10px -10px 20px var(--shadow-l);}
+.btn-ghost:active{box-shadow: inset 5px 5px 10px var(--shadow-d), inset -5px -5px 10px var(--shadow-l); transform:translateY(0);}
+
+footer{padding:34px 6vw; border-top:1px solid rgba(255,255,255,0.04); display:flex; justify-content:space-between; color:var(--muted); font-family:'JetBrains Mono',monospace; font-size:0.75rem; position:relative; z-index:2; flex-wrap:wrap; gap:10px;}
+
+@media (max-width:720px){
+  .navlinks{display:none;}
+  section{padding:90px 6vw;}
+  .achieve{flex-direction:column; align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+
+<nav>
+  <div class="logo"><span class="dot"></span>KISHORE.P</div>
+  <div class="navlinks">
+    <a href="#work">PROJECTS</a>
+    <a href="#stack">SKILLS</a>
+    <a href="#achievements">ACHIEVEMENTS</a>
+    <a href="#contact">CONTACT</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="eyebrow mono">B.TECH CSE (CYBERSECURITY &amp; BLOCKCHAIN) · KARUNYA INSTITUTE OF TECHNOLOGY AND SCIENCES</div>
+  <h1 class="display">Kishore <span class="accent">P</span></h1>
+  <p class="sub">Second-year B.Tech CSE (Cybersecurity &amp; Blockchain) student at Karunya Institute of Technology and Sciences, with hands-on project experience in malware analysis, phishing detection, and blockchain-integrated applications. Google Cloud Certified Cloud Digital Leader, proficient in Python and C. Third-prize winner at Mindkraft 2026, an international-level techno-management fest. Passionate about building secure, real-world systems and eager to contribute technical skills through internship opportunities in cybersecurity or software development.</p>
+  <div class="hero-meta">
+    <div><strong>Hosur, India</strong>Location</div>
+    <div><strong>kishoreparasuraman2007@gmail.com</strong>Email</div>
+    <div><strong>+91 9629486985</strong>Phone</div>
+  </div>
+  <div class="scroll-cue mono"><div class="bar"></div>SCROLL</div>
+</section>
+
+<section id="work">
+  <div class="section-head">
+    <div>
+      <span class="tag mono">// 01</span>
+      <h2 class="display">Projects</h2>
+    </div>
+  </div>
+  <div class="projects">
+
+    <div class="pcard" data-tilt>
+      <div class="pcard-top">
+        <h3>Malware Analysis Sandbox</h3>
+        <span class="idx mono">/// 01</span>
+      </div>
+      <p>A secure, isolated environment for detonating suspicious files without touching the host — VM snapshots auto-restore a clean state after every run. Monitors file, registry, network, and process activity in real time to auto-generate behavioural reports, with YARA rules and the VirusTotal API layered in to accelerate threat identification.</p>
+      <div class="stack">
+        <span class="chip">Python</span><span class="chip">VirtualBox / VMware</span><span class="chip">YARA</span><span class="chip">Wireshark</span><span class="chip">Sysmon</span><span class="chip">SQLite</span>
+      </div>
+    </div>
+
+    <div class="pcard" data-tilt>
+      <div class="pcard-top">
+        <h3>Phishing Link Analyser</h3>
+        <span class="idx mono">/// 02</span>
+      </div>
+      <p>A machine-learning tool that scores URLs across domain age, SSL validity, structural anomalies, and blacklist data to output a phishing risk score. WHOIS lookups and SSL certificate checks are combined with the Google Safe Browsing API to sharpen detection accuracy and cut false positives.</p>
+      <div class="stack">
+        <span class="chip">Python</span><span class="chip">Flask</span><span class="chip">Scikit-learn</span><span class="chip">BeautifulSoup</span><span class="chip">WHOIS</span><span class="chip">Google Safe Browsing API</span>
+      </div>
+    </div>
+
+    <div class="pcard" data-tilt>
+      <div class="pcard-top">
+        <h3>Smart Chatbot with Blockchain</h3>
+        <span class="idx mono">/// 03</span>
+      </div>
+      <p>An AI-powered chatbot that writes conversation logs and verification data directly to a blockchain for tamper-proof, transparent record-keeping. Smart contracts in Solidity, wired up with Web3.py, demonstrate secure, verifiable interaction between the AI layer and the chain.</p>
+      <div class="stack">
+        <span class="chip">Python</span><span class="chip">Flask / FastAPI</span><span class="chip">Solidity</span><span class="chip">Web3.py</span><span class="chip">Ethereum / Ganache</span><span class="chip">Docker</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="stack">
+  <div class="section-head">
+    <div>
+      <span class="tag mono">// 02</span>
+      <h2 class="display">Skills Summary</h2>
+    </div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-tile" data-tilt>
+      <h4>Languages</h4>
+      <ul><li>C</li><li>Python</li><li>HTML</li><li>CSS</li></ul>
+    </div>
+    <div class="skill-tile" data-tilt>
+      <h4>Security Tools</h4>
+      <ul><li>YARA</li><li>Wireshark</li><li>VirusTotal API</li><li>Google Safe Browsing API</li><li>Sysmon</li></ul>
+    </div>
+    <div class="skill-tile" data-tilt>
+      <h4>Platforms &amp; Frameworks</h4>
+      <ul><li>Flask / FastAPI</li><li>VirtualBox / VMware</li><li>Docker</li><li>Solidity</li><li>Web3.py</li></ul>
+    </div>
+    <div class="skill-tile" data-tilt>
+      <h4>Soft Skills</h4>
+      <ul><li>Problem-solving</li><li>Analytical thinking</li><li>Attention to detail</li><li>Team Collaboration</li><li>Quick Learning</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="achievements">
+  <div class="section-head">
+    <div>
+      <span class="tag mono">// 03</span>
+      <h2 class="display">Achievements</h2>
+    </div>
+  </div>
+
+  <div class="achieve" style="margin-bottom:56px;">
+    <div class="badge mono">3rd</div>
+    <p>3rd Prize — "Hashes Over Roses 3.0," Mindkraft 2026, an international-level Techno-Management Fest held at Karunya Institute of Technology and Sciences
+      <span>March 2026</span>
+    </p>
+  </div>
+
+  <span class="tag mono" style="display:block;margin-bottom:20px;">CERTIFICATIONS</span>
+  <div class="cert-row">
+    <h4>Google Cloud Certified – Cloud Digital Leader</h4>
+    <span class="when mono">Issued Apr 2026</span>
+  </div>
+  <div class="cert-row">
+    <h4>Introduction to IoT and Digital Transformation – Cisco Networking Academy</h4>
+    <span class="when mono">Completed Apr 2026</span>
+  </div>
+
+  <span class="tag mono" style="display:block;margin:36px 0 20px;">EDUCATION</span>
+  <div class="cert-row">
+    <h4>Karunya Institute of Technology and Sciences — B.Tech Computer Science Engineering (Cybersecurity &amp; Blockchain)</h4>
+    <span class="when mono">Jul 2025 – Apr 2029</span>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-wrap">
+    <span class="tag mono">// 04</span>
+    <h2 class="display">Kishore P</h2>
+    <p class="mono">Hosur, India · kishoreparasuraman2007@gmail.com · +91 9629486985</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="mailto:kishoreparasuraman2007@gmail.com">kishoreparasuraman2007@gmail.com</a>
+      <a class="btn btn-ghost" href="tel:+919629486985">+91 9629486985</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>KISHORE P</span>
+  <span>HOSUR, INDIA</span>
+</footer>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+// hero entrance
+gsap.from(".eyebrow", {opacity:0, y:20, duration:0.8, delay:0.2});
+gsap.from(".hero h1", {opacity:0, y:40, duration:1, delay:0.35, ease:"power3.out"});
+gsap.from(".hero .sub", {opacity:0, y:20, duration:0.9, delay:0.6});
+gsap.from(".hero-meta div", {opacity:0, y:20, duration:0.7, stagger:0.12, delay:0.85});
+gsap.from(".scroll-cue", {opacity:0, duration:1, delay:1.4});
+
+// hero 3D parallax on mouse
+const hero = document.querySelector('.hero');
+hero.addEventListener('mousemove', (e)=>{
+  const x = (e.clientX / window.innerWidth - 0.5) * 2;
+  const y = (e.clientY / window.innerHeight - 0.5) * 2;
+  gsap.to(".hero h1", {rotateY: x*3, rotateX: -y*3, duration:0.6, ease:"power2.out"});
+});
+
+// project cards - 3D scroll reveal + tilt
+gsap.utils.toArray(".pcard").forEach((card, i)=>{
+  gsap.fromTo(card,
+    {opacity:0, y:80, rotateX:-12, transformPerspective:1000},
+    {
+      opacity:1, y:0, rotateX:0, duration:1,
+      ease:"power3.out",
+      scrollTrigger:{trigger:card, start:"top 88%"}
+    }
+  );
+  card.addEventListener('mousemove',(e)=>{
+    const r = card.getBoundingClientRect();
+    const px = (e.clientX - r.left)/r.width, py = (e.clientY - r.top)/r.height;
+    card.style.setProperty('--mx', (px*100)+'%');
+    card.style.setProperty('--my', (py*100)+'%');
+    gsap.to(card, {rotateY:(px-0.5)*6, rotateX:(0.5-py)*6, duration:0.4, ease:"power2.out"});
+  });
+  card.addEventListener('mouseleave', ()=>{
+    gsap.to(card, {rotateY:0, rotateX:0, duration:0.6, ease:"power3.out"});
+  });
+});
+
+// skill tiles stagger + tilt
+gsap.from(".skill-tile", {
+  opacity:0, y:50, rotateX:-10, duration:0.8, stagger:0.12,
+  scrollTrigger:{trigger:".skills-grid", start:"top 85%"}
+});
+document.querySelectorAll(".skill-tile").forEach(tile=>{
+  tile.addEventListener('mousemove',(e)=>{
+    const r = tile.getBoundingClientRect();
+    const px=(e.clientX-r.left)/r.width, py=(e.clientY-r.top)/r.height;
+    gsap.to(tile,{rotateY:(px-0.5)*10, rotateX:(0.5-py)*10, duration:0.4});
+  });
+  tile.addEventListener('mouseleave',()=>gsap.to(tile,{rotateY:0,rotateX:0,duration:0.6}));
+});
+
+// achievement + certs
+gsap.from(".achieve", {opacity:0, scale:0.95, duration:0.9, scrollTrigger:{trigger:".achieve", start:"top 85%"}});
+gsap.from(".cert-row", {opacity:0, x:-30, duration:0.6, stagger:0.1, scrollTrigger:{trigger:"#achievements", start:"top 70%"}});
+
+// section heads
+gsap.utils.toArray(".section-head").forEach(head=>{
+  gsap.from(head.children, {opacity:0, y:30, duration:0.8, stagger:0.1, scrollTrigger:{trigger:head, start:"top 88%"}});
+});
+
+// contact
+gsap.from(".contact-wrap > *", {opacity:0, y:30, duration:0.8, stagger:0.1, scrollTrigger:{trigger:".contact-wrap", start:"top 85%"}});
+
+// set perspective for tilt containers
+document.querySelectorAll('.pcard, .skill-tile').forEach(el=>{
+  el.style.transformStyle='preserve-3d';
+});
+document.querySelector('.projects').style.perspective='1200px';
+document.querySelector('.skills-grid').style.perspective='1200px';
+</script>
+
+</body>
+</html>
